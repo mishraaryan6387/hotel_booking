@@ -81,8 +81,7 @@ export default function HotelDetails() {
         <div className="title-section">
           <div className="rating-row">
             <div className="stars">
-              <IoStar className="star" />
-              <span className="rating-number">{rating}</span>
+              <span className="rating-stars-symbol">{"★".repeat(Math.round(rating))}</span>
               <span className="rating-count">({ratingCount} verified reviews)</span>
             </div>
           </div>
@@ -169,7 +168,7 @@ export default function HotelDetails() {
                         <span className="room-price-amount">₹{room.price}</span>
                       </div>
                       <button onClick={() => handleBookRoom(room)} className="btn btn-teal btn-book-room">
-                        Reserve Suite
+                        Book
                       </button>
                     </div>
                   </div>

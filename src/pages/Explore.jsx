@@ -140,7 +140,7 @@ export default function Explore() {
           </div>
 
           {loading ? (
-            <Loader size={45} />
+            <Loader skeleton />
           ) : (
             <AnimatePresence mode="popLayout">
               {hotelsList.length === 0 ? (
@@ -150,8 +150,16 @@ export default function Explore() {
                   exit={{ opacity: 0, scale: 0.95 }}
                   className="no-results glass-panel"
                 >
-                  <IoAlertCircleOutline size={48} className="no-results-icon" />
-                  <h3>No Accommodations Found</h3>
+                  <svg className="no-results-svg" viewBox="0 0 120 120" width="120" height="120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="60" cy="60" r="50" stroke="var(--border-color)" strokeWidth="2" strokeDasharray="6 6" />
+                    <rect x="35" y="45" width="50" height="40" rx="10" stroke="var(--text-muted)" strokeWidth="2" />
+                    <path d="M48 45V38C48 35.7909 49.7909 34 52 34H68C70.2091 34 72 35.7909 72 38V45" stroke="var(--accent)" strokeWidth="2" strokeLinecap="round" />
+                    <line x1="43" y1="58" x2="77" y2="58" stroke="var(--border-color)" strokeWidth="2" strokeLinecap="round" />
+                    <line x1="43" y1="68" x2="65" y2="68" stroke="var(--border-color)" strokeWidth="2" strokeLinecap="round" />
+                    <circle cx="85" cy="85" r="14" fill="var(--bg)" stroke="var(--accent-secondary)" strokeWidth="2" />
+                    <line x1="94" y1="94" x2="105" y2="105" stroke="var(--accent-secondary)" strokeWidth="3" strokeLinecap="round" />
+                  </svg>
+                  <h3>No Hotels Found</h3>
                   <p>
                     We couldn't find any stays matching your selected criteria. Try widening your price filter or selecting fewer amenities.
                   </p>

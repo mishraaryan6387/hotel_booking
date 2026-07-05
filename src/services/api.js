@@ -17,7 +17,8 @@ export const api = {
       filteredHotels = filteredHotels.filter(
         (h) =>
           h.location.toLowerCase().includes(locLower) ||
-          h.name.toLowerCase().includes(locLower)
+          h.name.toLowerCase().includes(locLower) ||
+          (h.city && h.city.toLowerCase().includes(locLower))
       );
     }
 
