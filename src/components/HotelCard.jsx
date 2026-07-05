@@ -99,8 +99,8 @@ export default function HotelCard({ hotel }) {
         }
 
         .hotel-card:hover {
-          box-shadow: 0 25px 50px -10px rgba(255, 140, 56, 0.15);
-          border-color: rgba(255, 140, 56, 0.3);
+          box-shadow: 0 25px 50px -10px rgba(91, 140, 255, 0.12);
+          border-color: rgba(91, 140, 255, 0.2);
         }
 
         .card-image-wrapper {
@@ -131,7 +131,7 @@ export default function HotelCard({ hotel }) {
           background: linear-gradient(
             to bottom,
             rgba(0, 0, 0, 0) 0%,
-            rgba(5, 5, 5, 0.45) 100%
+            rgba(10, 10, 11, 0.5) 100%
           );
           opacity: 0;
           transition: opacity 0.3s ease;
@@ -187,7 +187,7 @@ export default function HotelCard({ hotel }) {
         .card-stars {
           color: var(--accent);
           letter-spacing: 0.05em;
-          text-shadow: 0 0 5px rgba(255, 140, 56, 0.3);
+          text-shadow: 0 0 5px rgba(91, 140, 255, 0.3);
         }
 
         .card-content {
@@ -241,7 +241,7 @@ export default function HotelCard({ hotel }) {
           width: 32px;
           height: 32px;
           border-radius: 50%;
-          background-color: rgba(255, 255, 255, 0.02);
+          background-color: var(--surface);
           border: 1px solid var(--border-color);
           color: var(--text-muted);
           font-size: 0.85rem;
@@ -251,7 +251,7 @@ export default function HotelCard({ hotel }) {
         .amenity-icon-bubble:hover {
           color: var(--accent);
           border-color: var(--accent);
-          background-color: rgba(255, 140, 56, 0.05);
+          background-color: rgba(91, 140, 255, 0.05);
         }
 
         .amenity-more-tag {

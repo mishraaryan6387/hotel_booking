@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import { IoLocationOutline, IoStar, IoCheckmarkCircleOutline, IoPeopleOutline, IoBedOutline, IoResizeOutline, IoArrowBack } from "react-icons/io5";
 import { FaWifi, FaSwimmingPool, FaDumbbell, FaSpa, FaParking, FaHamburger, FaDog } from "react-icons/fa";
 import Loader from "../components/Loader";
-import api from "../services/api";
+import { getHotelById } from "../services/hotelApi";
 
 const getAmenityIcon = (name) => {
   switch (name) {
@@ -31,7 +31,7 @@ export default function HotelDetails() {
     async function loadHotel() {
       try {
         setLoading(true);
-        const data = await api.getHotelById(id);
+        const data = await getHotelById(id);
         setHotel(data);
       } catch (err) {
         setError("We couldn't retrieve the details for this hotel. It might not exist.");
@@ -59,8 +59,8 @@ export default function HotelDetails() {
       <div className="error-container container animate-fade">
         <h2>Something went wrong</h2>
         <p>{error}</p>
-        <button onClick={() => navigate("/explore")} className="btn btn-primary" style={{ marginTop: "1rem" }}>
-          Back to Explore
+        <button onClick={() => navigate("/hotels")} className="btn btn-primary" style={{ marginTop: "1rem" }}>
+          Back to Hotels
         </button>
       </div>
     );

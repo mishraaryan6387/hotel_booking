@@ -322,7 +322,7 @@ export default function Filter({ activeFilters = {}, onFilterChange, onReset }) 
         .rating-active {
           border-color: var(--accent) !important;
           color: var(--accent) !important;
-          background-color: rgba(212, 175, 55, 0.05) !important;
+          background-color: rgba(91, 140, 255, 0.05) !important;
         }
 
         .amenities-checklist {

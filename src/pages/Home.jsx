@@ -9,7 +9,7 @@ import {
 import { FaCrown, FaSwimmingPool, FaShieldAlt, FaBolt, FaHeadphones } from "react-icons/fa";
 import HotelCard from "../components/HotelCard";
 import Loader from "../components/Loader";
-import api from "../services/api";
+import { getHotels } from "../services/hotelApi";
 
 const CATEGORIES = [
   { name: "All", icon: <IoSparklesOutline /> },
@@ -67,7 +67,7 @@ export default function Home() {
   useEffect(() => {
     async function loadHotels() {
       try {
-        const data = await api.getHotels();
+        const data = await getHotels();
         setHotelsList(data);
         setFilteredHotels(data.slice(0, 3)); // initial featured stays
       } catch (err) {
@@ -115,7 +115,7 @@ export default function Home() {
   }, []);
 
   const handleDestinationClick = (name) => {
-    navigate(`/explore?location=${name}`);
+    navigate(`/hotels?location=${name}`);
   };
 
   const handleSubscribeSubmit = (e) => {
@@ -175,7 +175,7 @@ export default function Home() {
             </p>
 
             <div className="hero-action-buttons">
-              <Link to="/explore" className="btn btn-primary btn-hero-explore">
+              <Link to="/hotels" className="btn btn-primary btn-hero-explore">
                 Explore Hotels
               </Link>
               <button onClick={() => setDemoOpen(true)} className="btn btn-secondary btn-hero-demo">
@@ -547,7 +547,7 @@ export default function Home() {
           pointer-events: none;
           background: radial-gradient(
             600px circle at var(--mouse-x, 0px) var(--mouse-y, 0px),
-            rgba(107, 92, 255, 0.12),
+            rgba(91, 140, 255, 0.12),
             transparent 45%
           );
           z-index: 1;
@@ -657,7 +657,7 @@ export default function Home() {
           align-items: center;
           gap: 2rem;
           margin-top: 1.5rem;
-          background: rgba(255, 255, 255, 0.03);
+          background: rgba(255, 255, 255, 0.02);
           border: 1px solid var(--border-color);
           padding: 1.25rem 2rem;
           border-radius: var(--radius);
@@ -705,7 +705,7 @@ export default function Home() {
         .floating-glass-card {
           position: absolute;
           width: 320px;
-          background: rgba(255, 255, 255, 0.04);
+          background: rgba(255, 255, 255, 0.03);
           border: 1px solid var(--border-color);
           backdrop-filter: blur(var(--blur));
           -webkit-backdrop-filter: blur(var(--blur));
@@ -718,8 +718,8 @@ export default function Home() {
 
         .floating-glass-card:hover {
           transform: translateY(-12px) scale(1.02);
-          box-shadow: 0 40px 80px rgba(255, 140, 56, 0.15);
-          border-color: rgba(255, 140, 56, 0.4);
+          box-shadow: 0 40px 80px rgba(91, 140, 255, 0.15);
+          border-color: rgba(91, 140, 255, 0.4);
         }
 
         .card-top {
@@ -796,7 +796,7 @@ export default function Home() {
           display: flex;
           justify-content: space-between;
           align-items: baseline;
-          border-top: 1px solid rgba(255, 255, 255, 0.05);
+          border-top: 1px solid rgba(255, 255, 255, 0.06);
           padding-top: 0.75rem;
           margin-top: 0.25rem;
         }
@@ -833,8 +833,8 @@ export default function Home() {
           align-items: center;
           gap: 0.75rem;
           padding: 2rem;
-          background: rgba(255,255,255,0.03);
-          border-color: rgba(255,255,255,0.05);
+          background: rgba(255,255,255,0.02);
+          border-color: rgba(255,255,255,0.04);
         }
 
         .trusted-title {
@@ -902,7 +902,7 @@ export default function Home() {
           gap: 0.5rem;
           padding: 0.75rem 1.5rem;
           border-radius: var(--radius);
-          background: rgba(255, 255, 255, 0.02);
+          background: rgba(255, 255, 255, 0.03);
           border: 1px solid var(--border-color);
           color: var(--text-muted);
           font-weight: 700;
@@ -915,7 +915,7 @@ export default function Home() {
         .category-pill-btn:hover {
           color: var(--text-main);
           border-color: var(--accent);
-          background: rgba(255, 255, 255, 0.05);
+          background: rgba(255, 255, 255, 0.06);
         }
 
         .category-active-pill {
@@ -1100,8 +1100,8 @@ export default function Home() {
           flex-direction: column;
           align-items: center;
           gap: 1.25rem;
-          background: rgba(255,255,255,0.02);
-          border-color: rgba(255,255,255,0.04);
+          background: #17171A;
+          border-color: rgba(255,255,255,0.05);
         }
 
         .why-icon-bubble {
@@ -1111,10 +1111,10 @@ export default function Home() {
           width: 60px;
           height: 60px;
           border-radius: 50%;
-          background-color: rgba(107, 92, 255, 0.1);
+          background-color: rgba(91, 140, 255, 0.1);
           color: var(--accent-secondary);
           font-size: 1.35rem;
-          border: 1px solid rgba(107, 92, 255, 0.15);
+          border: 1px solid rgba(91, 140, 255, 0.15);
         }
 
         .why-us-card h3 {
@@ -1143,7 +1143,7 @@ export default function Home() {
         }
 
         .carousel-btn {
-          background: rgba(255,255,255,0.04);
+          background: rgba(255,255,255,0.03);
           border: 1px solid var(--border-color);
           width: 44px;
           height: 44px;
@@ -1175,8 +1175,8 @@ export default function Home() {
           width: 100%;
           padding: 3rem;
           text-align: left;
-          background: rgba(255,255,255,0.03);
-          border-color: rgba(255,255,255,0.05);
+          background: rgba(255,255,255,0.02);
+          border-color: rgba(255,255,255,0.04);
           display: flex;
           flex-direction: column;
           gap: 1.75rem;
@@ -1231,8 +1231,8 @@ export default function Home() {
           padding: 4rem;
           gap: 3rem;
           align-items: center;
-          background: rgba(255,255,255,0.02);
-          border-color: rgba(255,255,255,0.04);
+          background: #17171A;
+          border-color: rgba(255,255,255,0.05);
           position: relative;
         }
 
@@ -1289,7 +1289,7 @@ export default function Home() {
           height: 48px;
           padding: 0.5rem 1rem 0.5rem 2.75rem;
           border-radius: var(--radius);
-          background-color: rgba(255,255,255,0.03);
+          background-color: rgba(255,255,255,0.02);
           border: 1px solid var(--border-color);
           color: #ffffff;
           font-family: var(--font-sans);
@@ -1300,7 +1300,7 @@ export default function Home() {
 
         .newsletter-email-input:focus {
           border-color: var(--accent);
-          background-color: rgba(255,255,255,0.05);
+          background-color: rgba(255,255,255,0.04);
         }
 
         .btn-subscribe {
@@ -1348,8 +1348,8 @@ export default function Home() {
           width: 100%;
           padding: 1rem;
           position: relative;
-          background: rgba(255,255,255,0.05);
-          border-color: rgba(255,255,255,0.08);
+          background: rgba(255,255,255,0.04);
+          border-color: rgba(255,255,255,0.06);
           box-shadow: 0 40px 100px rgba(0,0,0,0.8);
         }
 
@@ -1407,7 +1407,7 @@ export default function Home() {
           align-items: center;
           justify-content: center;
           cursor: pointer;
-          box-shadow: 0 10px 30px rgba(255, 140, 56, 0.4);
+          box-shadow: 0 10px 30px rgba(91, 140, 255, 0.4);
           animation: pulseRing 2s infinite ease-in-out;
         }
 
@@ -1416,9 +1416,9 @@ export default function Home() {
         }
 
         @keyframes pulseRing {
-          0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 140, 56, 0.5); }
-          70% { transform: scale(1.05); box-shadow: 0 0 0 20px rgba(255, 140, 56, 0); }
-          100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 140, 56, 0); }
+          0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(91, 140, 255, 0.5); }
+          70% { transform: scale(1.05); box-shadow: 0 0 0 20px rgba(91, 140, 255, 0); }
+          100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(91, 140, 255, 0); }
         }
 
         .video-overlay-text {

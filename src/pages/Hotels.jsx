@@ -1,13 +1,13 @@
 import { useState, useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { IoSearchOutline, IoAlertCircleOutline } from "react-icons/io5";
+import { IoSearchOutline } from "react-icons/io5";
 import Filter from "../components/Filter";
 import HotelCard from "../components/HotelCard";
 import Loader from "../components/Loader";
-import api from "../services/api";
+import { searchHotels } from "../services/hotelApi";
 
-export default function Explore() {
+export default function Hotels() {
   const routerLocation = useLocation();
   
   // Extract initial search from URL query parameters
@@ -52,7 +52,8 @@ export default function Explore() {
           type: filters.type,
           sortBy: filters.sortBy,
         };
-        const data = await api.getHotels(queryParams);
+        // Call the service function, never call APIs directly inside components
+        const data = await searchHotels(queryParams);
         setHotelsList(data);
       } catch (err) {
         console.error("Error fetching hotels", err);
@@ -193,7 +194,7 @@ export default function Explore() {
 
         .explore-header {
           padding: 1.5rem;
-          border-radius: 16px;
+          border-radius: var(--radius);
           margin-bottom: 2.5rem;
           border: 1px solid var(--glass-border);
           box-shadow: var(--shadow);
@@ -233,7 +234,7 @@ export default function Explore() {
         .btn-search {
           padding: 0.6rem 1.5rem;
           font-size: 0.9rem;
-          border-radius: 8px;
+          border-radius: var(--radius);
         }
 
         .search-summary {
@@ -291,7 +292,7 @@ export default function Explore() {
         .no-results {
           padding: 3.5rem;
           text-align: center;
-          border-radius: 16px;
+          border-radius: var(--radius);
           display: flex;
           flex-direction: column;
           align-items: center;

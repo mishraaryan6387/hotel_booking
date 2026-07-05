@@ -48,25 +48,22 @@ export default function Navbar() {
           <NavLink to="/" end className={navLinkClass}>
             Home
           </NavLink>
-          <NavLink to="/explore" end className={navLinkClass}>
+          <NavLink to="/hotels" end className={navLinkClass}>
             Hotels
           </NavLink>
-          <NavLink to="/explore?sortBy=rating" className={({ isActive }) => `nav-link ${isActive ? "active-link" : ""}`}>
+          <NavLink to="/hotels?sortBy=rating" className={({ isActive }) => `nav-link ${isActive ? "active-link" : ""}`}>
             Popular
           </NavLink>
-          <a href="#about" className="nav-link" onClick={(e) => {
-            e.preventDefault();
-            document.getElementById("about-section")?.scrollIntoView({ behavior: "smooth" });
-          }}>
+          <NavLink to="/about" className={navLinkClass}>
             About
-          </a>
+          </NavLink>
         </nav>
 
         {/* Action Controls */}
         <div className="nav-actions">
           {/* Quick Search Trigger */}
           <button
-            onClick={() => navigate("/explore")}
+            onClick={() => navigate("/hotels")}
             className="icon-btn search-nav-btn"
             aria-label="Search"
           >
@@ -111,30 +108,26 @@ export default function Navbar() {
               Home
             </NavLink>
             <NavLink
-              to="/explore"
+              to="/hotels"
               className={navLinkClass}
               onClick={() => setMenuOpen(false)}
             >
               Hotels
             </NavLink>
             <NavLink
-              to="/explore?sortBy=rating"
+              to="/hotels?sortBy=rating"
               className={navLinkClass}
               onClick={() => setMenuOpen(false)}
             >
               Popular
             </NavLink>
-            <a
-              href="#about"
-              className="nav-link"
-              onClick={(e) => {
-                e.preventDefault();
-                setMenuOpen(false);
-                document.getElementById("about-section")?.scrollIntoView({ behavior: "smooth" });
-              }}
+            <NavLink
+              to="/about"
+              className={navLinkClass}
+              onClick={() => setMenuOpen(false)}
             >
               About
-            </a>
+            </NavLink>
           </nav>
         </div>
       )}
@@ -277,20 +270,20 @@ export default function Navbar() {
           width: 40px;
           height: 40px;
           border-radius: 50%;
-          background: linear-gradient(135deg, var(--accent-secondary) 0%, var(--accent) 100%);
+          background: #5B8CFF;
           color: #fff;
           font-family: var(--font-number);
           font-size: 0.85rem;
           font-weight: 700;
           cursor: pointer;
-          box-shadow: 0 4px 10px rgba(107, 92, 255, 0.25);
+          box-shadow: 0 4px 10px rgba(91, 140, 255, 0.25);
           transition: transform 0.2s ease;
           border: 1px solid rgba(255,255,255,0.1);
         }
 
         .profile-bubble:hover {
           transform: scale(1.08);
-          box-shadow: 0 6px 14px rgba(107, 92, 255, 0.35);
+          box-shadow: 0 6px 14px rgba(91, 140, 255, 0.35);
         }
 
         .menu-toggle {

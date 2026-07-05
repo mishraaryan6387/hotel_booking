@@ -18,8 +18,8 @@ export default function SearchBar({ initialValues = {}, compact = false }) {
     if (checkOut) params.append("checkOut", checkOut);
     if (guests) params.append("guests", guests);
 
-    // Redirect to Explore page with search filters
-    navigate(`/explore?${params.toString()}`);
+    // Redirect to Hotels page with search filters
+    navigate(`/hotels?${params.toString()}`);
   };
 
   return (

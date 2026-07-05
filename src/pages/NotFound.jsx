@@ -27,22 +27,22 @@ export default function NotFound() {
             
             {/* Glowing Windows */}
             <motion.rect
-              animate={{ fill: ["rgba(255, 255, 255, 0.1)", "#FF8C38", "rgba(255, 255, 255, 0.1)"] }}
+              animate={{ fill: ["rgba(255, 255, 255, 0.1)", "#5B8CFF", "rgba(255, 255, 255, 0.1)"] }}
               transition={{ repeat: Infinity, duration: 2.5, ease: "easeInOut" }}
               x="63" y="58" width="10" height="10" rx="1"
             />
             <motion.rect
-              animate={{ fill: ["rgba(255, 255, 255, 0.1)", "#6B5CFF", "rgba(255, 255, 255, 0.1)"] }}
+              animate={{ fill: ["rgba(255, 255, 255, 0.1)", "#5B8CFF", "rgba(255, 255, 255, 0.1)"] }}
               transition={{ repeat: Infinity, duration: 3, delay: 0.5, ease: "easeInOut" }}
               x="87" y="58" width="10" height="10" rx="1"
             />
             <motion.rect
-              animate={{ fill: ["#FF8C38", "rgba(255, 255, 255, 0.1)", "#FF8C38"] }}
+              animate={{ fill: ["#5B8CFF", "rgba(255, 255, 255, 0.1)", "#5B8CFF"] }}
               transition={{ repeat: Infinity, duration: 2, delay: 1, ease: "easeInOut" }}
               x="63" y="78" width="10" height="10" rx="1"
             />
             <motion.rect
-              animate={{ fill: ["rgba(255, 255, 255, 0.1)", "rgba(255, 255, 255, 0.1)", "#6B5CFF"] }}
+              animate={{ fill: ["rgba(255, 255, 255, 0.1)", "rgba(255, 255, 255, 0.1)", "#5B8CFF"] }}
               transition={{ repeat: Infinity, duration: 3.5, ease: "easeInOut" }}
               x="87" y="78" width="10" height="10" rx="1"
             />

@@ -3,11 +3,12 @@ import { AnimatePresence, motion } from "framer-motion";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import Home from "./pages/Home";
-import Explore from "./pages/Explore";
+import Hotels from "./pages/Hotels";
 import HotelDetails from "./pages/HotelDetails";
 import Checkout from "./pages/Checkout";
 import Bookings from "./pages/Bookings";
 import NotFound from "./pages/NotFound";
+import About from "./pages/About";
 
 // Centralized Page Transition Wrapper using custom curve
 const PageWrapper = ({ children }) => {
@@ -41,10 +42,11 @@ function AppContent() {
         <AnimatePresence mode="wait">
           <Routes location={location} key={location.pathname}>
             <Route path="/" element={<PageWrapper><Home /></PageWrapper>} />
-            <Route path="/explore" element={<PageWrapper><Explore /></PageWrapper>} />
+            <Route path="/hotels" element={<PageWrapper><Hotels /></PageWrapper>} />
             <Route path="/hotel/:id" element={<PageWrapper><HotelDetails /></PageWrapper>} />
             <Route path="/checkout" element={<PageWrapper><Checkout /></PageWrapper>} />
             <Route path="/bookings" element={<PageWrapper><Bookings /></PageWrapper>} />
+            <Route path="/about" element={<PageWrapper><About /></PageWrapper>} />
             <Route path="*" element={<PageWrapper><NotFound /></PageWrapper>} />
           </Routes>
         </AnimatePresence>

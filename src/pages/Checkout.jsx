@@ -3,7 +3,7 @@ import { useLocation, useNavigate, Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { IoCalendarOutline, IoBedOutline, IoCardOutline, IoPersonOutline, IoMailOutline, IoCallOutline, IoCheckmarkCircle, IoSparkles } from "react-icons/io5";
 import Loader from "../components/Loader";
-import api from "../services/api";
+import { createBooking } from "../services/hotelApi";
 
 export default function Checkout() {
   const locationState = useLocation();
@@ -17,7 +17,7 @@ export default function Checkout() {
       <div className="empty-checkout container animate-fade">
         <h2>No Active Selection</h2>
         <p>You haven't selected a hotel room to book yet. Explore our luxury portfolio to begin.</p>
-        <Link to="/explore" className="btn btn-primary" style={{ marginTop: "1rem" }}>
+        <Link to="/hotels" className="btn btn-primary" style={{ marginTop: "1rem" }}>
           Explore Hotels
         </Link>
       </div>
@@ -116,7 +116,7 @@ export default function Checkout() {
         },
       };
 
-      const bookingResult = await api.createBooking(payload);
+      const bookingResult = await createBooking(payload);
       setSuccessBooking(bookingResult);
     } catch (err) {
       console.error(err);

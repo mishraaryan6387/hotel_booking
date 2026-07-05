@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { IoCalendarOutline, IoBedOutline, IoCloseCircleOutline, IoCheckmarkCircleOutline, IoInformationCircleOutline } from "react-icons/io5";
 import Loader from "../components/Loader";
-import api from "../services/api";
+import { getBookings, cancelBooking } from "../services/hotelApi";
 
 export default function Bookings() {
   const [bookings, setBookings] = useState([]);
@@ -14,7 +14,7 @@ export default function Bookings() {
 
   async function loadBookings() {
     try {
-      const data = await api.getBookings();
+      const data = await getBookings();
       setBookings(data);
     } catch (err) {
       console.error("Failed to load bookings", err);
@@ -37,7 +37,7 @@ export default function Bookings() {
     setLoading(true);
     setShowCancelModal(false);
     try {
-      await api.cancelBooking(cancelingId);
+      await cancelBooking(cancelingId);
       await loadBookings();
     } catch (err) {
       console.error(err);
