@@ -45,7 +45,7 @@ export default function ErrorPage({ message = "Failed to load hotel catalog deta
           display: flex;
           align-items: center;
           justify-content: center;
-          padding: 4rem 1.5rem;
+          padding: 8rem 1.5rem 4rem;
         }
 
         .error-card {

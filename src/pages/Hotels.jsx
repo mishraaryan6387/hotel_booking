@@ -188,7 +188,7 @@ export default function Hotels() {
 
       <style>{`
         .explore-page {
-          padding-top: 2rem;
+          padding-top: 7.5rem;
           padding-bottom: 5rem;
         }
 

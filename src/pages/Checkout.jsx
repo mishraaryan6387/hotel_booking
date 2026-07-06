@@ -464,7 +464,7 @@ export default function Checkout() {
 
       <style>{`
         .checkout-page {
-          padding-top: 2rem;
+          padding-top: 7.5rem;
           padding-bottom: 5rem;
           text-align: left;
         }
@@ -852,7 +852,7 @@ export default function Checkout() {
 
         /* Empty Checkout styling */
         .empty-checkout {
-          padding: 4rem 1.5rem;
+          padding: 7.5rem 1.5rem 4rem;
           text-align: center;
           display: flex;
           flex-direction: column;

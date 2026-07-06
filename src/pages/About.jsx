@@ -95,7 +95,7 @@ export default function About() {
 
       <style>{`
         .about-page {
-          padding-top: 4rem;
+          padding-top: 8rem;
           padding-bottom: 6rem;
           display: flex;
           flex-direction: column;

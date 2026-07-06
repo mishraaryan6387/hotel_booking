@@ -194,7 +194,7 @@ export default function Bookings() {
 
       <style>{`
         .bookings-page {
-          padding-top: 2rem;
+          padding-top: 7.5rem;
           padding-bottom: 5rem;
           text-align: left;
         }
