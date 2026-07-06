@@ -23,9 +23,9 @@ const CATEGORIES = [
 
 const POPULAR_DESTINATIONS = [
   { name: "Goa", image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=400&h=500&q=80", count: "8 Vetted Resorts" },
-  { name: "Manali", image: "https://images.unsplash.com/photo-1548252610-acb857f38509?auto=format&fit=crop&w=400&h=500&q=80", count: "5 Luxury Chalets" },
+  { name: "Manali", image: "https://images.unsplash.com/photo-1597075687490-8f673c6c17f6?auto=format&fit=crop&w=400&h=500&q=80", count: "5 Luxury Chalets" },
   { name: "Delhi", image: "https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=400&h=500&q=80", count: "12 Heritage Hotels" },
-  { name: "Jaipur", image: "https://images.unsplash.com/photo-1477587458883-471a5ed942e5?auto=format&fit=crop&w=400&h=500&q=80", count: "7 Royal Haveli Stays" },
+  { name: "Jaipur", image: "https://images.unsplash.com/photo-1603262110263-fb0112e7cc33?auto=format&fit=crop&w=400&h=500&q=80", count: "7 Royal Haveli Stays" },
   { name: "Mumbai", image: "https://images.unsplash.com/photo-1566552881560-0be862a7c445?auto=format&fit=crop&w=400&h=500&q=80", count: "9 Skyline Suites" },
 ];
 
