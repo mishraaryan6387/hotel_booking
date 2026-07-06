@@ -135,34 +135,43 @@ export default function Navbar() {
       <style>{`
         .sticky-header {
           position: fixed;
-          top: 0;
-          left: 0;
-          width: 100vw;
+          top: 1.5rem;
+          left: 50%;
+          transform: translateX(-50%);
+          width: 90%;
+          max-width: 1000px;
+          height: 68px;
           z-index: 100;
-          border-radius: 0;
-          border: none;
-          background: transparent;
-          transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+          border-radius: 99px;
+          border: 1px solid var(--border-color);
+          background: rgba(10, 10, 11, 0.45);
+          backdrop-filter: blur(16px);
+          -webkit-backdrop-filter: blur(16px);
+          transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+          box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
         }
 
         .scrolled-nav {
-          background: var(--card-bg);
-          backdrop-filter: blur(var(--blur));
-          -webkit-backdrop-filter: blur(var(--blur));
-          border-bottom: 1px solid var(--border-color);
+          background: rgba(23, 23, 26, 0.8) !important;
+          border-color: rgba(255, 255, 255, 0.08) !important;
+          box-shadow: var(--shadow);
+          top: 1rem;
+          height: 60px;
         }
 
         .transparent-nav {
-          padding-top: 0.5rem;
-          background: transparent;
-          border-bottom: 1px solid transparent;
+          background: rgba(10, 10, 11, 0.45);
+          border-color: var(--border-color);
         }
 
         .navbar-container {
           display: flex;
           align-items: center;
           justify-content: space-between;
-          height: 70px;
+          height: 100%;
+          padding: 0 2rem;
+          width: 100%;
+          max-width: 100% !important;
         }
 
         .brand-logo {
@@ -227,7 +236,7 @@ export default function Navbar() {
         .active-link::after {
           content: '';
           position: absolute;
-          bottom: 0;
+          bottom: -4px;
           left: 0;
           width: 100%;
           height: 2.5px;
